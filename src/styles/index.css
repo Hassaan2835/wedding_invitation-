@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --emerald-deepest: #041914;
+  --emerald-deep: #06231d;
+  --emerald-royal: #0b3b2e;
+  --emerald-rich: #0f4c3a;
+  --emerald-soft: #185c48;
+  --gold-antique: #b8912d;
+  --gold-burnished: #d4af37;
+  --gold-shimmer: #f3e5ab;
+  --gold-pale: #faf0ca;
+  --ivory-parchment: #fbf8f1;
+  --ivory-warm: #f4ede0;
+  --crimson-royal: #7a1c24;
+  --ink-dark: #16211e;
+  --ink-muted: #52635d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--emerald-deepest);
+    color: var(--ivory-parchment);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #0d3b2e 0%, #06231d 45%, #041914 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--emerald-deepest);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-antique), var(--gold-burnished));
+  border-radius: 99px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+/* Gold Foil Text Effect */
+.text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #b68a25 0%,
+    #f6e7b2 28%,
+    #d4af37 52%,
+    #fff3c7 75%,
+    #a87e1e 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle luxury lattice pattern overlay */
+.bg-mughal-lattice {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.11) 1px, transparent 1px),
+    radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Gold double border card */
+.royal-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(11, 59, 46, 0.72) 0%, rgba(4, 25, 20, 0.92) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(243, 229, 171, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.royal-card-ivory {
+  position: relative;
+  background: linear-gradient(180deg, #fcf9f2 0%, #f5eedf 100%);
+  color: var(--ink-dark);
+  border: 1px solid rgba(184, 145, 45, 0.45);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 6px #fbf8f1,
+    inset 0 0 0 7px rgba(212, 175, 55, 0.32);
+}
+
+/* Wax Seal Pulsing Glow */
+@keyframes waxPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45), 0 16px 36px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(212, 175, 55, 0), 0 20px 48px rgba(212, 175, 55, 0.35);
+  }
+}
+
+.wax-seal-btn {
+  animation: waxPulse 2.8s infinite;
+}
+
+/* Hanging lantern sway */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.lantern-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+.lantern-sway-delayed {
+  transform-origin: top center;
+  animation: gentleSway 6.5s ease-in-out 1.2s infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
